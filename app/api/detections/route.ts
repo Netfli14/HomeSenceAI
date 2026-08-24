@@ -1,0 +1,2 @@
+import type {DetectionPayload} from "../../../types";
+export async function POST(request:Request){const d=await request.json() as DetectionPayload;if(!d.camera_id||!d.room||!Array.isArray(d.detections))return Response.json({error:"Invalid detection payload"},{status:400});return Response.json({accepted:true,normalizedEvents:d.detections.map(x=>({state:x.state?`${x.object.toUpperCase()}_${x.state.toUpperCase()}`:`${x.object.toUpperCase()}_DETECTED`,confidence:x.confidence,room:d.room,timestamp:d.timestamp}))},{status:202})}

@@ -1,0 +1,2 @@
+import {MockBluetoothService} from "../../../../../services/mock-hardware";const bluetooth=new MockBluetoothService();
+export async function POST(request:Request,{params}:{params:Promise<{id:string}>}){const{id}=await params;const body=await request.json() as {command?:string};if(!body.command)return Response.json({error:"command is required"},{status:400});return Response.json(await bluetooth.sendCommand(id,body.command))}

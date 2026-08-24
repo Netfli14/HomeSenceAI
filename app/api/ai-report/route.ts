@@ -1,0 +1,2 @@
+import {buildAIReport} from "../../../services/resource-engine";import type {AIReportInput} from "../../../types";
+export async function POST(request:Request){try{const input=await request.json() as AIReportInput;if(!Array.isArray(input.events)||typeof input.totalPotentialWaste!=="number")return Response.json({error:"Structured analytics input required"},{status:400});return Response.json(buildAIReport(input))}catch{return Response.json({error:"Unable to generate report"},{status:400})}}
